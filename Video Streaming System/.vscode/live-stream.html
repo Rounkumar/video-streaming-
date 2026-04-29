@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live News Stream - Simple Player</title>
+    <style>
+        body {
+            background: black;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 20px;
+        }
+        .player {
+            width: 90%;
+            max-width: 1000px;
+            margin: 20px auto;
+            background: #111;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        video, iframe {
+            width: 100%;
+            height: 500px;
+            background: black;
+        }
+        button {
+            background: red;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 30px;
+        }
+        button:hover {
+            background: darkred;
+        }
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px;
+        }
+        .news-btn {
+            background: #1e3a5f;
+        }
+        .news-btn:hover {
+            background: #0f2b4a;
+        }
+        input {
+            width: 70%;
+            padding: 12px;
+            margin: 10px;
+            border-radius: 30px;
+            border: none;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📺 LIVE NEWS STREAM</h1>
+
+<!-- Video Player -->
+<div class="player">
+    <video id="myPlayer" controls autoplay style="width:100%; height:500px;"></video>
+</div>
+
+<!-- Live News Buttons - Bas Inme Se Kisi Ek Pe Click Kar -->
+<div class="links">
+    <button class="news-btn" onclick="playStream('https://n12-lh.akamaihd.net/i/n12live_1@425082/master.m3u8')">📰 BBC World News</button>
+    <button class="news-btn" onclick="playStream('https://skyn1-vh.akamaihd.net/i/skyn1_1@420761/master.m3u8')">📰 Sky News</button>
+    <button class="news-btn" onclick="playStream('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8')">🎬 Test Stream</button>
+</div>
+
+<!-- YouTube Live - YouTube ka normal link yahan paste kar -->
+<div style="margin-top: 30px; padding: 20px; background: #1a1a2e; border-radius: 20px;">
+    <h3>▶️ YouTube Live Stream (Koi bhi YouTube link daal)</h3>
+    <input type="text" id="youtubeLink" placeholder="YouTube link paste kar... example: https://www.youtube.com/watch?v=abc123">
+    <button onclick="playYouTube()">YouTube Live Chalao</button>
+</div>
+
+<script>
+    let player = document.getElementById("myPlayer");
+    
+    function playStream(url) {
+        player.src = url;
+        player.play().catch(e => console.log("Click play button"));
+        console.log("Playing:", url);
+    }
+    
+    function playYouTube() {
+        let url = document.getElementById("youtubeLink").value;
+        
+        // YouTube video ID nikaal
+        let videoId = "";
+        if(url.includes("youtu.be/")) {
+            videoId = url.split("youtu.be/")[1].split("?")[0];
+        } else if(url.includes("watch?v=")) {
+            videoId = url.split("watch?v=")[1].split("&")[0];
+        } else if(url.includes("/live/")) {
+            videoId = url.split("/live/")[1].split("?")[0];
+        } else {
+            alert("Sahi YouTube link daal! Jaise: https://www.youtube.com/watch?v=abc123");
+            return;
+        }
+        
+        // YouTube ko iframe mein chalao (yehi sahi tarika hai)
+        let playerContainer = document.getElementById("myPlayer");
+        let parentDiv = playerContainer.parentElement;
+        
+        let iframe = document.createElement("iframe");
+        iframe.width = "100%";
+        iframe.height = "500";
+        iframe.src = "https://www.youtube.com/embed/" + videoId + "?autoplay=1";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        
+        // Video tag ko hide kar, iframe dikha
+        playerContainer.style.display = "none";
+        parentDiv.appendChild(iframe);
+        
+        alert("YouTube Live chal raha hai! ✅");
+    }
+</script>
+
+<p style="margin-top: 30px; color: gray;">⬆️ <strong>BBC News</strong> ya <strong>Sky News</strong> button dabao. Live stream chalegi!</p>
+
+</body>
+</html>

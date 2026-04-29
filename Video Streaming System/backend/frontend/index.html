@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Streaming System - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .feature-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .hero {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .hero h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Video Streaming System</h1>
+            <nav>
+                <a href="index.html" class="active">Home</a>
+                <a href="player.html">Watch</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+        </header>
+
+        <div class="hero">
+            <h2>Welcome to Your Streaming Platform</h2>
+            <p>Upload, stream, and watch videos seamlessly</p>
+        </div>
+
+        <div class="features-grid">
+            <!-- Live Streaming Card - Ab player.html open karega -->
+            <div class="feature-card" onclick="openWatchPage()">
+                <div class="feature-icon">📡</div>
+                <h3>Live Streaming</h3>
+                <p>Create your live stream with OBS or any RTMP encoder</p>
+                <button class="feature-btn" id="startStreamingBtn">Start Streaming</button>
+            </div>
+            
+            <div class="feature-card" onclick="location.href='admin.html'">
+                <div class="feature-icon">📤</div>
+                <h3>Video Upload</h3>
+                <p>Upload pre-recorded videos to share with your audience</p>
+                <button class="feature-btn">Upload Video</button>
+            </div>
+            
+            <div class="feature-card" onclick="location.href='player.html'">
+                <div class="feature-icon">🎬</div>
+                <h3>Watch Streams</h3>
+                <p>Watch live streams and uploaded content</p>
+                <button class="feature-btn">Watch Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to open player.html (Watch page)
+        function openWatchPage() {
+            window.location.href = 'player.html';
+        }
+        
+        // Button click event listener
+        document.getElementById('startStreamingBtn').addEventListener('click', function(event) {
+            event.stopPropagation();  // Card ke onclick ko rokne ke liye
+            window.location.href = 'player.html';
+        });
+    </script>
+</body>
+</html>
